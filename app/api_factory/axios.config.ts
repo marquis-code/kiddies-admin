@@ -1,8 +1,19 @@
 import axios from "axios";
 
-export const rawBaseUrl = (import.meta.env.VITE_BASE_URL as string)
-  || (import.meta.env.NUXT_PUBLIC_API_BASE as string)
-  || "https://kidies-backend-7ald.onrender.com";
+const configuredBaseUrl =
+  (import.meta.env.VITE_BASE_URL as string) ||
+  (import.meta.env.NUXT_PUBLIC_API_BASE as string) ||
+  '';
+
+const fallbackBaseUrl =
+  (import.meta.env.VITE_API_FALLBACK_URL as string) ||
+  'https://kidies-backend-7ald.onrender.com';
+
+export const rawBaseUrl = (
+  !configuredBaseUrl || /api\.jasmarkids\.com/i.test(configuredBaseUrl)
+    ? fallbackBaseUrl
+    : configuredBaseUrl
+).replace(/\/+$/, '');
 
 // Remove /api/v1 if it exists in the base url
 const $GATEWAY_ENDPOINT_WITHOUT_VERSION = rawBaseUrl.replace(/\/api\/v1\/?$/, '').replace(/\/+$/, '');
