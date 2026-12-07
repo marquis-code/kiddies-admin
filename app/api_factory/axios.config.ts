@@ -7,12 +7,10 @@ const configuredBaseUrl =
 
 const fallbackBaseUrl =
   (import.meta.env.VITE_API_FALLBACK_URL as string) ||
-  'https://kidies-backend-7ald.onrender.com';
+  'https://api.jasmarkids.com';
 
 export const rawBaseUrl = (
-  !configuredBaseUrl || /api\.jasmarkids\.com/i.test(configuredBaseUrl)
-    ? fallbackBaseUrl
-    : configuredBaseUrl
+  configuredBaseUrl || fallbackBaseUrl
 ).replace(/\/+$/, '');
 
 // Remove /api/v1 if it exists in the base url
